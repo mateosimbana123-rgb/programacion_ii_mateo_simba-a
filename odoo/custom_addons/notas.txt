@@ -1,0 +1,1 @@
+python ./odoo-bin -c ../odoo-dev.conf -d odoo19_dev -u equipo_prestamos --stop-after-init

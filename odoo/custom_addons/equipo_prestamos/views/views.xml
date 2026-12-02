@@ -1,0 +1,115 @@
+<odoo>
+    <data>
+        <record id="equipo_prestamos_equipo_list" model="ir.ui.view">
+            <field name="name">equipo.prestamos.equipo.list</field>
+            <field name="model">equipo.prestamos.equipo</field>
+            <field name="arch" type="xml">
+                <list string="Equipos"
+                      decoration-success="estado == 'disponible'"
+                      decoration-muted="estado == 'prestado'"
+                      decoration-warning="estado == 'mantenimiento'">
+                    <field name="codigo"/>
+                    <field name="name"/>
+                    <field name="categoria"/>
+                    <field name="estado" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="equipo_prestamos_equipo_form" model="ir.ui.view">
+            <field name="name">equipo.prestamos.equipo.form</field>
+            <field name="model">equipo.prestamos.equipo</field>
+            <field name="arch" type="xml">
+                <form string="Equipo">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Ej. Laptop Dell Latitude 5440"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="codigo" placeholder="EQ-0001"/>
+                            </group>
+                            <group>
+                                <field name="categoria"/>
+                                <field name="estado"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="equipo_prestamos_equipo_action" model="ir.actions.act_window">
+            <field name="name">Equipos</field>
+            <field name="res_model">equipo.prestamos.equipo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="equipo_prestamos_mueble_list" model="ir.ui.view">
+            <field name="name">equipo.prestamos.mueble.list</field>
+            <field name="model">equipo.prestamos.mueble</field>
+            <field name="arch" type="xml">
+                <list string="Muebles">
+                    <field name="codigo"/>
+                    <field name="name"/>
+                    <field name="categoria"/>
+                    <field name="precio"/>
+                    <field name="stock"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="equipo_prestamos_mueble_form" model="ir.ui.view">
+            <field name="name">equipo.prestamos.mueble.form</field>
+            <field name="model">equipo.prestamos.mueble</field>
+            <field name="arch" type="xml">
+                <form string="Mueble">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Ej. Mesa de comedor"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="codigo" placeholder="MUE-0001"/>
+                                <field name="categoria"/>
+                            </group>
+                            <group>
+                                <field name="precio"/>
+                                <field name="stock"/>
+                            </group>
+                        </group>
+                        <field name="descripcion"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="equipo_prestamos_mueble_action" model="ir.actions.act_window">
+            <field name="name">Muebles</field>
+            <field name="res_model">equipo.prestamos.mueble</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="equipo_prestamos_menu_root"
+                  name="Préstamos de Equipos"
+                  sequence="10"/>
+
+        <menuitem id="equipo_prestamos_equipo_menu"
+                  name="Equipos"
+                  parent="equipo_prestamos_menu_root"
+                  action="equipo_prestamos_equipo_action"
+                  sequence="10"/>
+
+        <menuitem id="equipo_prestamos_mueble_menu"
+                  name="Muebles"
+                  parent="equipo_prestamos_menu_root"
+                  action="equipo_prestamos_mueble_action"
+                  sequence="20"/>
+    </data>
+</odoo>

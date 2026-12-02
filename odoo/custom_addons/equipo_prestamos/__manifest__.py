@@ -1,20 +1,17 @@
 {
     'name': "Equipo y Préstamos",
 
-    'summary': "Gestion de equipos y prestamos",
+    'summary': "Gestión de equipos y muebles",
 
     'description': """
-Gestion centralizada de equipos disponibles y asignados.
+Gestión de equipos prestables y del inventario de muebles.
     """,
 
-    'author': "My Company",
-    'website': "https://www.yourcompany.com",
+    'author': "Programación II",
 
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
     'category': 'Inventory',
-    'version': '0.1',
+    'version': '19.0.1.0.0',
+    'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
@@ -29,5 +26,7 @@ Gestion centralizada de equipos disponibles y asignados.
     'demo': [
         'demo/demo.xml',
     ],
+    'application': True,
+    'installable': True,
 }
 

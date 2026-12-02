@@ -14,6 +14,11 @@ class Equipo(models.Model):
         ('camara', 'Cámara'),
         ('otro', 'Otro'),
     ], string='Categoría')
+    marca_id = fields.Many2one(
+        'equipo.marcas',
+        string='Marca',
+        ondelete='set null',
+    )
     estado = fields.Selection([
         ('disponible', 'Disponible'),
         ('prestado', 'Prestado'),

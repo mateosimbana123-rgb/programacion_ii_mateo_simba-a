@@ -10,6 +10,7 @@ class Equipo(models.Model):
     codigo = fields.Char(string='Código de inventario')
     categoria = fields.Selection([
         ('laptop', 'Laptop'),
+        ('impresora', 'Impresora'),
         ('proyector', 'Proyector'),
         ('camara', 'Cámara'),
         ('otro', 'Otro'),
@@ -24,3 +25,16 @@ class Equipo(models.Model):
         ('prestado', 'Prestado'),
         ('mantenimiento', 'En mantenimiento'),
     ], string='Estado', default='disponible')
+
+    prestamo_ids = fields.One2many(
+        comodel_name='equipo.prestamos.prestamo',
+        inverse_name='equipo_id',
+        string='Historial de préstamos',
+    )
+    etiqueta_ids = fields.Many2many(
+        comodel_name='equipo.prestamos.etiqueta',
+        relation='equipo_prestamos_equipo_etiqueta_rel',
+        column1='equipo_id',
+        column2='etiqueta_id',
+        string='Etiquetas',
+    )

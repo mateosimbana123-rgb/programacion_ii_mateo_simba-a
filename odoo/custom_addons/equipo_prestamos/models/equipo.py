@@ -1,7 +1,6 @@
 # models/equipo.py
 from odoo import fields, models
 
-
 class Equipo(models.Model):
     _name = 'equipo.prestamos.equipo'
     _description = 'Equipo disponible para préstamo'
@@ -16,9 +15,11 @@ class Equipo(models.Model):
         ('otro', 'Otro'),
     ], string='Categoría')
     marca_id = fields.Many2one(
-        'equipo.marcas',
+        comodel_name='equipo.prestamos.marca',
         string='Marca',
-        ondelete='set null',
+        required=True,
+        ondelete='restrict',
+        index=True,
     )
     estado = fields.Selection([
         ('disponible', 'Disponible'),

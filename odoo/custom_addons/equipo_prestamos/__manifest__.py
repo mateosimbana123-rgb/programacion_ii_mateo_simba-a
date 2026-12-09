@@ -26,6 +26,7 @@ Gestión de equipos prestables y del inventario de muebles.
         'views/mueble_views.xml',
         'views/etiqueta_views.xml',
         'views/prestamo_views.xml',
+        'views/resguardo_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

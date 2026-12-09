@@ -14,6 +14,7 @@
                 <field name="name"/>
                 <field name="categoria"/>
                 <field name="estado" widget="badge"/>
+                <field name="marca_id"/>
             </list>
         </field>
     </record>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+
     <record id="equipo_prestamos_marca_view_list" model="ir.ui.view">
         <field name="name">equipo.prestamos.marca.view.list</field>
         <field name="model">equipo.prestamos.marca</field>
@@ -34,7 +35,6 @@
             </form>
         </field>
     </record>
-
     <record id="action_equipo_prestamos_marca" model="ir.actions.act_window">
         <field name="name">Marcas</field>
         <field name="res_model">equipo.prestamos.marca</field>

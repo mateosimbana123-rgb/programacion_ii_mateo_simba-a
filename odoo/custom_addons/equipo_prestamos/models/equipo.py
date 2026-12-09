@@ -1,5 +1,5 @@
+# models/equipo.py
 from odoo import fields, models
-
 
 class Equipo(models.Model):
     _name = 'equipo.prestamos.equipo'

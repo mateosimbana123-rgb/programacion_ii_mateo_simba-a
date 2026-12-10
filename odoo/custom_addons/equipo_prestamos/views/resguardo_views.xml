@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="equipo_prestamos_resguardo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.resguardo.view.list</field>
+        <field name="model">equipo.prestamos.resguardo</field>
+        <field name="arch" type="xml">
+            <list string="Resguardos">
+                <field name="name"/>
+                <field name="responsable"/>
+                <field name="departamento"/>
+                <field name="equipo_id"/>
+                <field name="fecha_asignacion"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_resguardo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.resguardo.view.form</field>
+        <field name="model">equipo.prestamos.resguardo</field>
+        <field name="arch" type="xml">
+            <form string="Resguardo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. RES-0001"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="responsable"/>
+                            <field name="departamento"/>
+                            <field name="equipo_id" options="{'no_quick_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="fecha_asignacion"/>
+                        </group>
+                    </group>
+                    <group string="Observaciones">
+                        <field name="observaciones" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_resguardo" model="ir.actions.act_window">
+        <field name="name">Resguardos</field>
+        <field name="res_model">equipo.prestamos.resguardo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer resguardo exclusivo para un equipo.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_resguardo"
+              name="Resguardos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_resguardo"
+              sequence="20"/>
+
+</odoo>

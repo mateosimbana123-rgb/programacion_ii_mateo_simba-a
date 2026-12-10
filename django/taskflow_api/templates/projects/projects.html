@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Proyectos</h1>
+<p><a href="{% url 'tasks:project-create' %}">Crear proyecto</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Fecha de Creación</th>
+            <th>Tareas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for project in projects %}
+        <tr>
+            <td>{{ project.name }}</td>
+            <td>{{ project.description|default:"Sin descripción disponible." }}</td>
+            <td>{{ project.created_at|date:"d/m/Y" }}</td>
+            <td>{{ project.tasks.count }}</td>
+            <td>
+                <a href="{% url 'tasks:project-update' project.pk %}">Editar</a>
+                <form method="post" action="{% url 'tasks:project-delete' project.pk %}" style="display:inline"
+                      onsubmit="return confirm('¿Eliminar este proyecto y sus tareas?')">
+                    {% csrf_token %}
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No hay proyectos registrados aún.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

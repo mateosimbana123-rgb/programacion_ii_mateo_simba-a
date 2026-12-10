@@ -36,3 +36,4 @@ Gestión de equipos prestables y del inventario de muebles.
     'installable': True,
 }
 
+

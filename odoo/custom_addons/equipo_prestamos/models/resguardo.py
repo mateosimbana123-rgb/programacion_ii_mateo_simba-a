@@ -4,8 +4,8 @@ from odoo import fields, models
 
 class Resguardo(models.Model):
     _name = 'equipo.prestamos.resguardo'
-    _description = 'Resguardo exclusivo de equipo'
-
+    _descripcion = 'Resguardo exclusivo de equipo'
+    
     name = fields.Char(string='Código de resguardo', required=True)
     responsable = fields.Char(string='Responsable asignado', required=True)
     departamento = fields.Char(string='Departamento / Área')

@@ -28,7 +28,7 @@
                     <group>
                         <group>
                             <field name="codigo" placeholder="MAR-0001"/>
-                            <field name="description"/>
+                            <field name="descripcion"/>
                         </group>
                     </group>
                 </sheet>

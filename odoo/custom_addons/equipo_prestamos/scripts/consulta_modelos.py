@@ -133,3 +133,29 @@ def dominio_equipos(self, categoria=None, solo_disponibles= False):
     if solo_disponibles:
         filtro.append(('estado', '=', 'disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
+
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name': 'Equipo de oficina', 'codigo': 'eq011', 'description': 'descripcion equipos de oficina',},
+{'name': 'Mesas de oficina', 'codigo': 'mesas', 'description': 'mesas para la UTE',},])
+
+env.cr.commit()
+equipo=Equipo.browse(1)
+>>> equipo.write({'name':'laptop abc'})
+True
+>>> env.cr.commit()
+Equipo.search([('categoria', '=', 'otro')]).write({'estado': 'mantenimiento'})
+True
+>>> env.cr.commit()
+Etiqueta.create({
+    'name': 'Monitor SAMSUNG 55 PULGADAS',
+    'codigo': 'mon021',
+    'categoria': 'otro',
+    'prestamo_ids':[
+        Command.create({'solicitante_id':1, 'fecha_prestamo':'2026-12-01'}),
+        Command.create({'solicitante_id':2, 'fecha_prestamo':'2026-12-12'}),
+    ]})
+    
+Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria'])
+
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'], aggregates=['id:count'],)
+[('activo', 4)]

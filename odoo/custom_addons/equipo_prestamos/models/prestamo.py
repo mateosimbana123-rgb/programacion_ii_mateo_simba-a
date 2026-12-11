@@ -4,7 +4,7 @@ from odoo import fields, models
 
 class Prestamo(models.Model):
     _name = 'equipo.prestamos.prestamo'
-    _description = 'Préstamo de equipo'
+    _descripcion = 'Préstamo de equipo'
     _order = 'fecha_prestamo desc, id desc'
 
     equipo_id = fields.Many2one(

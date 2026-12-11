@@ -1,0 +1,79 @@
+>>> from tasks.models import Project, Task, Nave, Comida, Carpinteria, Sensei, Mision, Alumno, Perfil, Estudiante, Actividad, Participacion
+
+>>> proyecto = Project.objects.create(name="Rediseño web")
+<Project: Rediseño web>
+>>> tarea = Task.objects.create(project=proyecto, title="Diseñar el login")
+<Task: Diseñar el login>
+>>> otra_tarea = Task.objects.create(project=proyecto, title="Maquetar el dashboard")
+<Task: Maquetar el dashboard>
+>>> tarea.project
+<Project: Rediseño web>
+>>> proyecto.tasks.all()
+<QuerySet [<Task: Diseñar el login>, <Task: Maquetar el dashboard>]>
+>>> proyecto.tasks.count()
+2
+>>> proyecto.tasks.filter(status=Task.Status.DONE)
+<QuerySet []>
+>>> proyecto.tasks.create(title="Escribir tests de autenticación")
+<Task: Escribir tests de autenticación>
+>>> Task.Status.TODO
+'TODO'
+>>> Task.Status.TODO.label
+'Por hacer'
+
+>>> nave = Nave.objects.create(nombre="Nave Exploradora", tipo_nave="Exploración", combustible="Solar")
+<Nave: Nave Exploradora>
+>>> Nave.objects.all()
+<QuerySet [<Nave: Nave Exploradora>]>
+
+>>> comida = Comida.objects.create(nombre_comida="Encebollado", categoria="Tradicional", ingredientes="Pescado y yuca")
+<Comida: Encebollado>
+>>> Comida.objects.all()
+<QuerySet [<Comida: Encebollado>]>
+
+>>> carpintero = Carpinteria.objects.create(nombre="Mateo", apellido="Simbana", edad=20, profesion="Carpintero")
+<Carpinteria: Mateo Simbana>
+>>> Carpinteria.objects.all()
+<QuerySet [<Carpinteria: Mateo Simbana>]>
+
+>>> sensei = Sensei.objects.create(nombre="Kakashi", edad="35")
+<Sensei: Kakashi>
+>>> alumno = Alumno.objects.create(sensei=sensei, nombre="Naruto", edad="17")
+<Alumno: Naruto>
+>>> alumno.sensei
+<Sensei: Kakashi>
+>>> sensei.alumnos.all()
+<QuerySet [<Alumno: Naruto>]>
+
+>>> mision = Mision.objects.create(titulo="Entrenamiento", descripcion="Practicar")
+<Mision: Entrenamiento>
+>>> alumno.misiones.add(mision)
+>>> alumno.misiones.all()
+<QuerySet [<Mision: Entrenamiento>]>
+>>> mision.alumnos.all()
+<QuerySet [<Alumno: Naruto>]>
+
+>>> perfil = Perfil.objects.create(alumno=alumno, foto="perfiles/naruto.jpg")
+<Perfil: Perfil de Naruto>
+>>> alumno.perfil
+<Perfil: Perfil de Naruto>
+>>> perfil.alumno
+<Alumno: Naruto>
+
+>>> estudiante = Estudiante.objects.create(nombre="Sakura")
+<Estudiante: Sakura>
+>>> actividad = Actividad.objects.create(titulo="Trabajo en equipo", objetivo="Colaborar")
+<Actividad: Trabajo en equipo>
+>>> participacion = Participacion.objects.create(estudiante=estudiante, actividad=actividad, rol="Líder")
+<Participacion: Sakura - Líder>
+>>> actividad.estudiantes.all()
+<QuerySet [<Estudiante: Sakura>]>
+>>> estudiante.actividad_set.all()
+<QuerySet [<Actividad: Trabajo en equipo>]>
+>>> participacion.rol
+'Líder'
+
+
+
+
+

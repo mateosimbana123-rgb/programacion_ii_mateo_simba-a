@@ -21,6 +21,12 @@ Gestión de equipos prestables y del inventario de muebles.
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/equipo_views.xml',
+        'views/marca_views.xml',
+        'views/mueble_views.xml',
+        'views/etiqueta_views.xml',
+        'views/prestamo_views.xml',
+        'views/resguardo_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
@@ -29,4 +35,5 @@ Gestión de equipos prestables y del inventario de muebles.
     'application': True,
     'installable': True,
 }
+
 

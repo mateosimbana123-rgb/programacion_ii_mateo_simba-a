@@ -1,26 +1,30 @@
 <odoo>
     <data>
-        <record id="demo_marca_muebles" model="equipo.marcas">
-            <field name="name">Epson</field>
-            <field name="codigo">MAR-001</field>
-            <field name="description">Marca de ejemplo para equipos.</field>
-        </record>
+<!--
+          <record id="object0" model="equipo_prestamos.equipo_prestamos">
+            <field name="name">Object 0</field>
+            <field name="value">0</field>
+          </record>
 
-        <record id="demo_equipo" model="equipo.prestamos.equipo">
-            <field name="name">Proyector de ejemplo</field>
-            <field name="codigo">EQ-0001</field>
-            <field name="categoria">proyector</field>
-            <field name="marca_id" ref="demo_marca_muebles"/>
-            <field name="estado">disponible</field>
-        </record>
+          <record id="object1" model="equipo_prestamos.equipo_prestamos">
+            <field name="name">Object 1</field>
+            <field name="value">10</field>
+          </record>
 
-        <record id="demo_mueble" model="equipo.prestamos.mueble">
-            <field name="name">Mesa de comedor</field>
-            <field name="codigo">MUE-001</field>
-            <field name="categoria">mesa</field>
-            <field name="descripcion">Mesa de madera para seis personas.</field>
-            <field name="precio">280.00</field>
-            <field name="stock">3</field>
-        </record>
+          <record id="object2" model="equipo_prestamos.equipo_prestamos">
+            <field name="name">Object 2</field>
+            <field name="value">20</field>
+          </record>
+
+          <record id="object3" model="equipo_prestamos.equipo_prestamos">
+            <field name="name">Object 3</field>
+            <field name="value">30</field>
+          </record>
+
+          <record id="object4" model="equipo_prestamos.equipo_prestamos">
+            <field name="name">Object 4</field>
+            <field name="value">40</field>
+          </record>
+-->
     </data>
 </odoo>

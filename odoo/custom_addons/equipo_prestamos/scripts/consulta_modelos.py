@@ -134,20 +134,10 @@ def dominio_equipos(self, categoria=None, solo_disponibles= False):
         filtro.append(('estado', '=', 'disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
 
-
 Etiqueta=env['equipo.prestamos.etiqueta']
-Etiqueta.create([
-...     {
-...         'name': 'Equipo de oficina',
-...         'codigo': 'eq011',
-...         'description': 'descripcion equipos de oficina',
-...     },
-...     {
-...         'name': 'Mesas de oficina',
-...         'codigo': 'mesas',
-...         'description': 'mesas para la UTE',
-...     },
-... ])
+Etiqueta.create([{'name': 'Equipo de oficina', 'codigo': 'eq011', 'description': 'descripcion equipos de oficina',},
+{'name': 'Mesas de oficina', 'codigo': 'mesas', 'description': 'mesas para la UTE',},])
+
 env.cr.commit()
 equipo=Equipo.browse(1)
 >>> equipo.write({'name':'laptop abc'})

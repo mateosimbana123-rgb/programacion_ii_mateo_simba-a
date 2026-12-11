@@ -1,0 +1,6 @@
+arrancar odoo
+python ./odoo-bin -c ../odoo-dev.conf
+para actualizar el modulo en odoo
+python ./odoo-bin -c ../odoo-dev.conf -d odoo19_dev -u equipo_prestamos --stop-after-init
+modo shell 
+python  odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev

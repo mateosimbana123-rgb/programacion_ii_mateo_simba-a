@@ -1,0 +1,11 @@
+arrancar odoo
+python ./odoo-bin -c ../odoo-dev.conf
+para actualizar el modulo en odoo
+python ./odoo-bin -c ../odoo-dev.conf -d odoo19_dev -u equipo_prestamos --stop-after-init
+modo shell 
+python  odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev < /home/mateo_simbana/Documents/programacion_ii/programacion_ii_mateo_simbana/odoo/custom_addons/equipo_prestamos/scripts/1_contar_equipos.py
+
+exec(open('/home/mateo_simbana/Documents/programacion_ii/programacion_ii_mateo_simbana/odoo/custom_addons/equipo_prestamos/scripts/2_listar_equipos.py').read())
+
+exec(open('/home/mateo_simbana/Documents/programacion_ii/programacion_ii_mateo_simbana/odoo/custom_addons/equipo_prestamos/scripts/3_poblar_equipos.py').read())

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipo_prestamos_equipo_prestamos,equipo.prestamos.equipo,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
+access_equipo_prestamos_marca_user,equipo.prestamos.marca user,model_equipo_prestamos_marca,base.group_user,1,1,1,1
+access_equipo_prestamos_mueble_user,equipo.prestamos.mueble user,model_equipo_prestamos_mueble,base.group_user,1,1,1,1
+access_equipo_prestamos_etiqueta_prestamos,equipo.prestamos.etiqueta,model_equipo_prestamos_etiqueta,base.group_user,1,1,1,1
+access_equipo_prestamos_prestamo_prestamos,equipo.prestamos.prestamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
+access_equipo_prestamos_resguardo,access.equipo.prestamos.resguardo,model_equipo_prestamos_resguardo,base.group_user,1,1,1,1

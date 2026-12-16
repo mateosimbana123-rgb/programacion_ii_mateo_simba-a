@@ -3,7 +3,7 @@ from odoo import fields, models
 
 class Mueble(models.Model):
     _name = 'equipo.prestamos.mueble'
-    _description = 'Mueble disponible'
+    _descripcion = 'Mueble disponible'
     _order = 'name'
 
     name = fields.Char(string='Nombre', required=True)

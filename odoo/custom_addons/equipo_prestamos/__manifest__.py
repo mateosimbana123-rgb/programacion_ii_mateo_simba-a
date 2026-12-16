@@ -3,7 +3,7 @@
 
     'summary': "Gestión de equipos y muebles",
 
-    'description': """
+    'descripcion': """
 Gestión de equipos prestables y del inventario de muebles.
     """,
 

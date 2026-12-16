@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
+    <record id="equipo_prestamos_etiqueta_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.etiqueta.view.list</field>
+        <field name="model">equipo.prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <list string="Etiquetas">
+                <field name="codigo"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_etiqueta_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.etiqueta.view.form</field>
+        <field name="model">equipo.prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <form string="Etiqueta">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Dell"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="MAR-0001"/>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_equipo_prestamos_etiqueta" model="ir.actions.act_window">
+        <field name="name">Etiquetas</field>
+        <field name="res_model">equipo.prestamos.etiqueta</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera etiqueta para empezar a gestionar etiquetas.
+            </p>
+            <p>
+                Una etiqueta es cualquier categoría o clasificación:
+                Tecnología, Oficina, Marketing.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_etiqueta"
+              name="Etiquetas"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_etiqueta"
+              sequence="20"/>
+
+</odoo>
